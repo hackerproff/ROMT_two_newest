@@ -4,7 +4,7 @@ version = "0.1.0"
 include = [
   { path = "LICENSE-APACHE", format="sdist" },
   { path = "LICENSE-MIT", format="sdist" },
-  { path = "README", format="sdist" },
+  { path = "README.rst", format="sdist" },
   { path = "maintainer.rst", format="sdist" },
   { path = "noxfile.py", format="sdist" },
   { path = "requirements.txt", format="sdist" },
