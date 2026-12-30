@@ -26,7 +26,7 @@ maintainers = [
 
 license = "MIT OR Apache-2.0"
 license-files = ["LICENSE*"]
-readme = "README"
+readme = "README.rst"
 repository = "https://github.com/hackerproff/romt_two_newest"
 classifiers = [
     "Development Status :: 4 - Beta",
