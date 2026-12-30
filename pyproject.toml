@@ -1,0 +1,140 @@
+[project]
+name = "romt_two_newest"
+version = "0.1.0"
+include = [
+  { path = "LICENSE-APACHE", format="sdist" },
+  { path = "LICENSE-MIT", format="sdist" },
+  { path = "README", format="sdist" },
+  { path = "maintainer.rst", format="sdist" },
+  { path = "noxfile.py", format="sdist" },
+  { path = "requirements.txt", format="sdist" },
+  { path = "romt_two_newest-wrapper.py", format="sdist" },
+]
+
+
+description = "Fork of Romt that mirrors only the two newest stable versions of each crate."
+
+keywords = ["Rust", "mirror", "toolchain", "crates"]
+
+authors = [
+    { name = "Michael Henry", email = "drmikehenry@drmikehenry.com" },
+    { name = "Rustam Yusupov ", email = "placidity.master@gmail.com" },
+]
+maintainers = [
+    { name = "Rustam Yusupov", email = "placidity.master@gmail.com" },
+]
+
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE*"]
+readme = "README"
+repository = "https://github.com/hackerproff/romt_two_newest"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: Apache Software License",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+
+requires-python = ">=3.10"
+dependencies = [
+    # GitPython >= 3.0.5 is required to avoid this traceback on Windows:
+    #   Exception ignored in: <function Git.AutoInterrupt.__del__ at 0x...>
+    # See https://github.com/gitpython-developers/GitPython/issues/935.
+    "gitpython>=3.1",
+    "python-gnupg>=0.5",
+    "httpx>=0.28",
+    "toml>=0.10",
+    "trio>=0.29",
+    "exceptiongroup>=1.3.0",
+]
+
+[dependency-groups]
+nox = [
+    "nox",
+]
+
+install = [
+    "pyinstaller>=6.13",
+    "pypiwin32>=223;sys_platform == 'windows'",
+]
+
+test = [
+    "pytest",
+    "pytest-cov",
+    "pytest-gitignore",
+]
+
+type_check = [
+    "mypy",
+    # As of mypy 0.900, mypy no longer bundles the stubs for third-party
+    # libraries that reside in the typeshed project. Add these "types-" packages
+    # here if you depend on them (e.g. `types-requests`).
+    # See: http://mypy-lang.blogspot.com/2021/06/mypy-0900-released.html
+    #      https://github.com/python/typeshed/tree/main/stubs
+    "types-toml",
+    "types-setuptools",
+]
+
+lint = [
+  "ruff",
+]
+
+[tool.uv]
+default-groups = "all"
+
+[project.scripts]
+romt_two_newest = "romt_two_newest.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.10.8,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+ignore = [
+    "N811",
+    "N812",
+    "N813",
+    "N814",
+]
+select = [
+    "C9",
+    "E",
+    "F",
+    "N",
+    "Q",
+    "W",
+]
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "double"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.mypy]
+strict = true
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+    "gnupg"
+]
+
+[tool.coverage.run]
+branch = true
+source = ["romt_two_newest"]
